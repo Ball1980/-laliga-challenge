@@ -1,1 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>تحدي المستديرة</title>
+<script src="https://telegram.org"></script>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;background:#0f172a;color:#f8fafc;margin:0;padding:15px 15px 90px}
+.header{background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid #334155;border-radius:16px;padding:15px;margin-bottom:15px;text-align:center}
+.user-info{font-size:14px;color:#94a3b8;margin-bottom:5px}
+.title{font-size:19px;font-weight:bold;color:#fff;margin:5px 0}
+.prize-badge{display:inline-block;background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid #ef4444;padding:4px 12px;border-radius:20px;font-size:13px;margin-top:5px}
+.match-card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:14px;margin-bottom:12px}
+.match-time{text-align:center;font-size:12px;color:#94a3b8;margin-bottom:10px}
+.teams{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:15px;margin-bottom:12px}
+.team{width:40%;text-align:center}
+.vs{width:20%;text-align:center;color:#64748b;font-size:12px}
+.options{display:flex;gap:8px}
+.opt-btn{flex:1;background:#0f172a;color:#cbd5e1;border:1px solid #334155;padding:10px 4px;border-radius:10px;font-size:12px;font-weight:bold;cursor:pointer}
+.opt-btn.selected{background:#22c55e;color:#fff;border-color:#22c55e}
+.submit-btn{position:fixed;bottom:15px;left:15px;right:15px;background:#ef4444;color:#fff;border:none;padding:15px;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 4px 15px rgba(239,68,68,.4)}
+.submit-btn:disabled{background:#475569;box-shadow:none}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="user-info" id="welcomeText">أهلاً بك يا بطل 👋</div>
+<div class="title">⚽ تحدي الدوري الإسباني - الجولة 15</div>
+<div class="prize-badge">🏆 المسابقة مجانية | جوائز أسبوعية</div>
+</div>
+<div id="matchesContainer"></div>
+<button class="submit-btn" id="submitBtn" onclick="submitPredictions()">إرسال التوقعات (0 / 7)</button>
+<script>
+const tg=window.Telegram.WebApp;tg.expand();
+if(tg.initDataUnsafe&&tg.initDataUnsafe.user){document.getElementById('welcomeText').innerText=`أهلاً بك، ${tg.initDataUnsafe.user.first_name} 👋`;}
+const matches=[
+{id:1,home:"ريال مدريد",away:"خيتافي",time:"السبت - 6:15 م"},
+{id:2,home:"برشلونة",away:"لاس بالماس",time:"السبت - 8:30 م"},
+{id:3,home:"أتلتيكو مدريد",away:"بلد الوليد",time:"السبت - 11:00 م"},
+{id:4,home:"فياريال",away:"جيرونا",time:"الأحد - 4:00 م"},
+{id:5,home:"ريال سوسيداد",away:"ريال بيتيس",time:"الأحد - 6:15 م"},
+{id:6,home:"أتلتيك بلباو",away:"رايو فاليكانو",time:"الأحد - 8:30 م"},
+{id:7,home:"إشبيلية",away:"أوساسونا",time:"الإثنين - 11:00 م"}
+];
+const selections={};
+function renderMatches(){
+document.getElementById('matchesContainer').innerHTML=matches.map(m=>`
+<div class="match-card">
+<div class="match-time">🕒 ${m.time}</div>
+<div class="teams"><div class="team">${m.home}</div><div class="vs">VS</div><div class="team">${m.away}</div></div>
+<div class="options">
+<button class="opt-btn ${selections[m.id]==='1'?'selected':''}" onclick="selectOption(${m.id},'1')">فوز ${m.home}</button>
+<button class="opt-btn ${selections[m.id]==='X'?'selected':''}" onclick="selectOption(${m.id},'X')">تعادل</button>
+<button class="opt-btn ${selections[m.id]==='2'?'selected':''}" onclick="selectOption(${m.id},'2')">فوز ${m.away}</button>
+</div>
+</div>`).join('');
+}
+function selectOption(id,c){selections[id]=c;if(tg.HapticFeedback)tg.HapticFeedback.impactOccurred('light');renderMatches();document.getElementById('submitBtn').innerText=`إرسال التوقعات (${Object.keys(selections).length} / 7)`;}
+function submitPredictions(){
+const c=Object.keys(selections).length;
+if(c<7){tg.showAlert(`يرجى توقع جميع المباريات السبع أولاً! (تبقى لك ${7-c} مباريات)`);return;}
+tg.showAlert("🎉 تم تسجيل توقعاتك بنجاح في الجولة! بالتوفيق.");
+const b=document.getElementById('submitBtn');b.innerText="✅ تم تسجيل بطاقتك بنجاح";b.disabled=true;
+}
+renderMatches();
+</script>
+</body>
+</html>
 
