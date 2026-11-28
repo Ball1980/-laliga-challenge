@@ -13,52 +13,87 @@ body{font-family:sans-serif;background:#0f172a;color:#fff;margin:0;padding:15px 
 .vs{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:15px;margin-bottom:12px}
 .t{width:42%;text-align:center}
 .op{display:flex;gap:8px}
-.b{flex:1;background:#0f172a;color:#cbd5e1;border:1px solid #334155;padding:10px 4px;border-radius:10px;font-size:12px;font-weight:bold}
+.b{flex:1;background:#0f172a;color:#cbd5e1;border:1px solid #334155;padding:10px 4px;border-radius:10px;font-size:12px;font-weight:bold;cursor:pointer}
 .b.s{background:#22c55e;color:#fff;border-color:#22c55e}
-.sb{position:fixed;bottom:15px;left:15px;right:15px;background:#ef4444;color:#fff;border:none;padding:15px;border-radius:14px;font-size:16px;font-weight:bold}
+.sb{position:fixed;bottom:15px;left:15px;right:15px;background:#ef4444;color:#fff;border:none;padding:15px;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer}
 </style>
 </head>
 <body>
+
 <div class="hd">
 <div id="u" style="font-size:14px;color:#94a3b8">أهلاً بك يا بطل 👋</div>
 <div style="font-size:19px;font-weight:bold;margin:5px 0">⚽ تحدي الدوري الإسباني</div>
 <div style="display:inline-block;background:#7f1d1d;color:#fca5a5;padding:4px 12px;border-radius:20px;font-size:13px">🏆 المسابقة مجانية | جوائز أسبوعية</div>
 </div>
-<div id="ls"></div>
+
+<div class="cd" data-m="1">
+<div class="tm">🕒 السبت - 6:15 م</div>
+<div class="vs"><div class="t">ريال مدريد</div><div>VS</div><div class="t">خيتافي</div></div>
+<div class="op"><button class="b" onclick="pk(this,1)">فوز ريال مدريد</button><button class="b" onclick="pk(this,1)">تعادل</button><button class="b" onclick="pk(this,1)">فوز خيتافي</button></div>
+</div>
+
+<div class="cd" data-m="2">
+<div class="tm">🕒 السبت - 8:30 م</div>
+<div class="vs"><div class="t">برشلونة</div><div>VS</div><div class="t">لاس بالماس</div></div>
+<div class="op"><button class="b" onclick="pk(this,2)">فوز برشلونة</button><button class="b" onclick="pk(this,2)">تعادل</button><button class="b" onclick="pk(this,2)">فوز لاس بالماس</button></div>
+</div>
+
+<div class="cd" data-m="3">
+<div class="tm">🕒 السبت - 11:00 م</div>
+<div class="vs"><div class="t">أتلتيكو مدريد</div><div>VS</div><div class="t">بلد الوليد</div></div>
+<div class="op"><button class="b" onclick="pk(this,3)">فوز أتلتيكو</button><button class="b" onclick="pk(this,3)">تعادل</button><button class="b" onclick="pk(this,3)">فوز بلد الوليد</button></div>
+</div>
+
+<div class="cd" data-m="4">
+<div class="tm">🕒 الأحد - 4:00 م</div>
+<div class="vs"><div class="t">فياريال</div><div>VS</div><div class="t">جيرونا</div></div>
+<div class="op"><button class="b" onclick="pk(this,4)">فوز فياريال</button><button class="b" onclick="pk(this,4)">تعادل</button><button class="b" onclick="pk(this,4)">فوز جيرونا</button></div>
+</div>
+
+<div class="cd" data-m="5">
+<div class="tm">🕒 الأحد - 6:15 م</div>
+<div class="vs"><div class="t">ريال سوسيداد</div><div>VS</div><div class="t">ريال بيتيس</div></div>
+<div class="op"><button class="b" onclick="pk(this,5)">فوز سوسيداد</button><button class="b" onclick="pk(this,5)">تعادل</button><button class="b" onclick="pk(this,5)">فوز بيتيس</button></div>
+</div>
+
+<div class="cd" data-m="6">
+<div class="tm">🕒 الأحد - 8:30 م</div>
+<div class="vs"><div class="t">أتلتيك بلباو</div><div>VS</div><div class="t">رايو فاليكانو</div></div>
+<div class="op"><button class="b" onclick="pk(this,6)">فوز بلباو</button><button class="b" onclick="pk(this,6)">تعادل</button><button class="b" onclick="pk(this,6)">فوز رايو</button></div>
+</div>
+
+<div class="cd" data-m="7">
+<div class="tm">🕒 الإثنين - 11:00 م</div>
+<div class="vs"><div class="t">إشبيلية</div><div>VS</div><div class="t">أوساسونا</div></div>
+<div class="op"><button class="b" onclick="pk(this,7)">فوز إشبيلية</button><button class="b" onclick="pk(this,7)">تعادل</button><button class="b" onclick="pk(this,7)">فوز أوساسونا</button></div>
+</div>
+
 <button class="sb" id="sb" onclick="go()">إرسال التوقعات (0 / 7)</button>
+
 <script>
-var tg=window.Telegram.WebApp;tg.expand();
-if(tg.initDataUnsafe&&tg.initDataUnsafe.user){document.getElementById('u').innerText="أهلاً بك، "+tg.initDataUnsafe.user.first_name+" 👋";}
-var d=[
-{id:1,h:"ريال مدريد",a:"خيتافي",t:"السبت - 6:15 م"},
-{id:2,h:"برشلونة",a:"لاس بالماس",t:"السبت - 8:30 م"},
-{id:3,h:"أتلتيكو مدريد",a:"بلد الوليد",t:"السبت - 11:00 م"},
-{id:4,h:"فياريال",a:"جيرونا",t:"الأحد - 4:00 م"},
-{id:5,h:"ريال سوسيداد",a:"ريال بيتيس",t:"الأحد - 6:15 م"},
-{id:6,h:"أتلتيك بلباو",a:"رايو فاليكانو",t:"الأحد - 8:30 م"},
-{id:7,h:"إشبيلية",a:"أوساسونا",t:"الإثنين - 11:00 م"}
-];
-var p={};
-function dr(){
-var h="";
-for(var i=0;i<d.length;i++){
-var m=d[i];
-h+='<div class="cd"><div class="tm">🕒 '+m.t+'</div><div class="vs"><div class="t">'+m.h+'</div><div>VS</div><div class="t">'+m.a+'</div></div><div class="op">';
-h+='<button class="b '+(p[m.id]=='1'?'s':'')+'" onclick="pk('+m.id+',\'1\')">فوز '+m.h+'</button>';
-h+='<button class="b '+(p[m.id]=='X'?'s':'')+'" onclick="pk('+m.id+',\'X\')">تعادل</button>';
-h+='<button class="b '+(p[m.id]=='2'?'s':'')+'" onclick="pk('+m.id+',\'2\')">فوز '+m.a+'</button></div></div>';
+var tg = window.Telegram.WebApp;
+tg.expand();
+if(tg.initDataUnsafe && tg.initDataUnsafe.user){
+  document.getElementById("u").innerText = "أهلاً بك، " + tg.initDataUnsafe.user.first_name + " 👋";
 }
-document.getElementById('ls').innerHTML=h;
+var p = {};
+function pk(btn, m){
+  var box = btn.parentElement.children;
+  for(var i=0; i<box.length; i++){ box[i].classList.remove("s"); }
+  btn.classList.add("s");
+  p[m] = btn.innerText;
+  document.getElementById("sb").innerText = "إرسال التوقعات (" + Object.keys(p).length + " / 7)";
 }
-function pk(id,v){p[id]=v;dr();document.getElementById('sb').innerText="إرسال التوقعات ("+Object.keys(p).length+" / 7)";}
 function go(){
-var n=Object.keys(p).length;
-if(n<7){tg.showAlert("يرجى توقع جميع المباريات السبع أولاً! تبقى لك "+(7-n));return;}
-tg.showAlert("🎉 تم تسجيل توقعاتك بنجاح!");
-document.getElementById('sb').innerText="✅ تم التسجيل بنجاح";
-document.getElementById('sb').disabled=true;
+  var n = Object.keys(p).length;
+  if(n < 7){
+    alert("يرجى توقع جميع المباريات السبع أولاً! تبقى لك " + (7 - n));
+    return;
+  }
+  alert("🎉 تم تسجيل توقعاتك بنجاح في الجولة!");
+  document.getElementById("sb").innerText = "✅ تم التسجيل بنجاح";
+  document.getElementById("sb").disabled = true;
 }
-dr();
 </script>
 </body>
 </html>
