@@ -1,1 +1,81 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>تحدي المستديرة</title>
+<script src="https://telegram.org"></script>
+<style>
+body{font-family:sans-serif;background:#0f172a;color:#fff;margin:0;padding:15px 15px 90px}
+.header{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:15px;margin-bottom:15px;text-align:center}
+.title{font-size:19px;font-weight:bold;margin:5px 0}
+.badge{display:inline-block;background:#7f1d1d;color:#fca5a5;padding:4px 12px;border-radius:20px;font-size:13px;margin-top:5px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:14px;margin-bottom:12px}
+.time{text-align:center;font-size:12px;color:#94a3b8;margin-bottom:8px}
+.teams{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:15px;margin-bottom:12px}
+.team{width:42%;text-align:center}
+.opts{display:flex;gap:8px}
+.btn{flex:1;background:#0f172a;color:#cbd5e1;border:1px solid #334155;padding:10px 4px;border-radius:10px;font-size:12px;font-weight:bold}
+.btn.sel{background:#22c55e;color:#fff;border-color:#22c55e}
+.sub{position:fixed;bottom:15px;left:15px;right:15px;background:#ef4444;color:#fff;border:none;padding:15px;border-radius:14px;font-size:16px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="header">
+<div id="user" style="font-size:14px;color:#94a3b8">أهلاً بك يا بطل 👋</div>
+<div class="title">⚽ تحدي الدوري الإسباني - الجولة 15</div>
+<div class="badge">🏆 المسابقة مجانية | جوائز أسبوعية</div>
+</div>
+<div id="list"></div>
+<button class="sub" id="sub" onclick="send()">إرسال التوقعات (0 / 7)</button>
+<script>
+var tg = window.Telegram.WebApp;
+tg.expand();
+if(tg.initDataUnsafe && tg.initDataUnsafe.user){
+  document.getElementById('user').innerText = "أهلاً بك، " + tg.initDataUnsafe.user.first_name + " 👋";
+}
+var data = [
+  {id:1, h:"ريال مدريد", a:"خيتافي", t:"السبت - 6:15 م"},
+  {id:2, h:"برشلونة", a:"لاس بالماس", t:"السبت - 8:30 م"},
+  {id:3, h:"أتلتيكو مدريد", a:"بلد الوليد", t:"السبت - 11:00 م"},
+  {id:4, h:"فياريال", a:"جيرونا", t:"الأحد - 4:00 م"},
+  {id:5, h:"ريال سوسيداد", a:"ريال بيتيس", t:"الأحد - 6:15 م"},
+  {id:6, h:"أتلتيك بلباو", a:"رايو فاليكانو", t:"الأحد - 8:30 م"},
+  {id:7, h:"إشبيلية", a:"أوساسونا", t:"الإثنين - 11:00 م"}
+];
+var picks = {};
+function draw(){
+  var html = "";
+  for(var i=0; i<data.length; i++){
+    var m = data[i];
+    html += '<div class="card">';
+    html += '<div class="time">🕒 ' + m.t + '</div>';
+    html += '<div class="teams"><div class="team">' + m.h + '</div><div>VS</div><div class="team">' + m.a + '</div></div>';
+    html += '<div class="opts">';
+    html += '<button class="btn ' + (picks[m.id]=='1'?'sel':'') + '" onclick="pick(' + m.id + ',\'1\')">فوز ' + m.h + '</button>';
+    html += '<button class="btn ' + (picks[m.id]=='X'?'sel':'') + '" onclick="pick(' + m.id + ',\'X\')">تعادل</button>';
+    html += '<button class="btn ' + (picks[m.id]=='2'?'sel':'') + '" onclick="pick(' + m.id + ',\'2\')">فوز ' + m.a + '</button>';
+    html += '</div></div>';
+  }
+  document.getElementById('list').innerHTML = html;
+}
+function pick(id, val){
+  picks[id] = val;
+  draw();
+  document.getElementById('sub').innerText = "إرسال التوقعات (" + Object.keys(picks).length + " / 7)";
+}
+function send(){
+  var n = Object.keys(picks).length;
+  if(n < 7){
+    tg.showAlert("يرجى توقع جميع المباريات السبع أولاً! تبقى لك " + (7-n));
+    return;
+  }
+  tg.showAlert("🎉 تم تسجيل توقعاتك بنجاح!");
+  document.getElementById('sub').innerText = "✅ تم التسجيل بنجاح";
+  document.getElementById('sub').disabled = true;
+}
+draw();
+</script>
+</body>
+</html>
